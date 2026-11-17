@@ -102,6 +102,14 @@ uv run list_envs
 
 Example code for deploying trained policies on the real Booster K1 is coming soon.
 
+AMP checkpoint loading supports component selection through `load_cfg`.
+`{"actor": True}` loads only the actor and keeps strict shape checking. To load
+AMP weights alongside actor and critic weights, explicitly include
+`"discriminator": True`. Discriminator optimizer state has its own
+`"discriminator_optimizer": True` flag. Omitting `load_cfg` restores all available
+components; `warm_start` restores actor, critic, and discriminator weights while
+leaving optimizer state and iteration progress fresh.
+
 ## Development checks
 
 Run the CPU regression tests without launching training or downloading motions:
