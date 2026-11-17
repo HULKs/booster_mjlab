@@ -102,6 +102,14 @@ uv run list_envs
 
 Example code for deploying trained policies on the real Booster K1 is coming soon.
 
+## Development checks
+
+Run the CPU regression tests without launching training or downloading motions:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
 ## Hungry for more?
 
 booster_mjlab is a whIRLwind project. Our mission is to push the boundaries of robotics and AI in robot football. We are always looking for interested students or collaboration partners to join us. Learn more at [whirlwind.team](https://whirlwind.team).
