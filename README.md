@@ -102,6 +102,10 @@ uv run list_envs
 
 Example code for deploying trained policies on the real Booster K1 is coming soon.
 
+ONNX joint metadata follows the `joint_pos` action's selected joint order. Joint
+names, gains, default positions, and action scales describe those controlled
+joints, including when the robot has passive joints or the action selects a subset.
+
 AMP checkpoint loading supports component selection through `load_cfg`.
 `{"actor": True}` loads only the actor and keeps strict shape checking. To load
 AMP weights alongside actor and critic weights, explicitly include
